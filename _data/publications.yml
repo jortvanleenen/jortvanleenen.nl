@@ -25,3 +25,24 @@
   badges:
     - label: Open Access
       icon: open-access
+  bibtex: |
+    @inproceedings{DBLP:conf/cav/LeenenK26,
+      author       = {Jort van Leenen and
+                      Tobias Kapp{\'{e}}},
+      editor       = {Eva Darulova and
+                      Anthony W. Lin and
+                      Philipp R{\"{u}}mmer},
+      title        = {Octopus: Practical Equivalence Checking of {P4} Packet Parsers},
+      booktitle    = {Computer Aided Verification - 38th International Conference, {CAV}
+                      2026, Lisbon, Portugal, July 26-29, 2026, Proceedings, Part {I}},
+      series       = {Lecture Notes in Computer Science},
+      volume       = {16682},
+      pages        = {198--211},
+      publisher    = {Springer},
+      year         = {2026},
+      url          = {https://doi.org/10.1007/978-3-032-32519-8\_11},
+      doi          = {10.1007/978-3-032-32519-8\_11},
+      timestamp    = {Tue, 08 Sep 2026 16:10:32 +0200},
+      biburl       = {https://dblp.org/rec/conf/cav/LeenenK26.bib},
+      bibsource    = {dblp computer science bibliography, https://dblp.org}
+    }

@@ -7,24 +7,6 @@ navbar_priority: 4
     My research interest lies primarily in the field of theoretical computer science, with a particular focus on the
     applicability of formal methods to real-world problems.
 </p>
-<h3>Bachelor Thesis <small>(Practical Equivalence Checking of P4 Packet Parsers)</small></h3>
-<p>
-    <span class="abstract">Abstract</span>
-    In computer networks, packets function as structured containers for transmitting information.
-    Packet parsers validate these packets in devices like packet switches and firewalls.
-    P4 is a domain-specific programming language that can specify such parsers in software-defined networks.
-    As with any software system, bugs may be present, or improvements are to be made.
-    These subsequent modifications may introduce discrepancies relative to the intended specification.
-    To address this, I introduced Octopus, a tool for the practical equivalence checking of packet parsers written in
-    P4.
-    Here, practical signifies a runtime suitable for execution on a typical, modern personal computer.
-    The tool additionally produces a certificate that enables manual verification of the result’s correctness.
-</p>
-<p>
-    <a href="https://theses.liacs.nl/3410">
-        An open-access copy of my thesis is available in the LIACS theses repository.
-    </a>
-</p>
 <h3>Publications</h3>
 <ul class="publications-list">
     {% for pub in site.data.publications %}
@@ -45,7 +27,8 @@ navbar_priority: 4
             </div>
             <small>
                 {% for author in pub.authors %}
-                    {% if author.link %}<a
+                    {% if author.name == site.author %}<span
+                        class="bold">{{ author.name }}</span>{% elsif author.link %}<a
                         href="{{ author.link }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}{% unless forloop.last %}, {% endunless %}
                 {% endfor %}
             </small>
@@ -68,11 +51,33 @@ navbar_priority: 4
                             {{ link.label }}
                         </a>
                     {% endfor %}
+                    {% if pub.bibtex %}
+                        <button type="button" class="pub-link bibtex-copy">
+                            {% include badges/bibtex.svg %}
+                            <span>Copy BibTeX</span>
+                        </button>
+                        <template class="bibtex-source">{{ pub.bibtex | strip | xml_escape }}</template>
+                    {% endif %}
                 </div>
             {% endif %}
         </li>
     {% endfor %}
 </ul>
+<script>
+    document.querySelectorAll('.bibtex-copy').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const label = btn.querySelector('span');
+            const bibtex = btn.nextElementSibling.content.textContent;
+            try {
+                await navigator.clipboard.writeText(bibtex);
+                label.textContent = 'Copied!';
+            } catch {
+                label.textContent = 'Copy failed';
+            }
+            setTimeout(() => label.textContent = 'Copy BibTeX', 2000);
+        });
+    });
+</script>
 <h3>Awards</h3>
 <ul class="publications-list">
     {% for award in site.data.awards %}
@@ -86,7 +91,7 @@ navbar_priority: 4
                 {{ award.location }}, {{ award.date | date: "%B %Y" }}.
             </small>
             {% if award.description %}
-                <p style="font-style: italic; margin: .25rem 0;">
+                <p style="margin: .25rem 0;">
                     {{ award.description }}
                 </p>
             {% endif %}
@@ -100,3 +105,21 @@ navbar_priority: 4
         </li>
     {% endfor %}
 </ul>
+<h3>Bachelor Thesis <small>(Practical Equivalence Checking of P4 Packet Parsers)</small></h3>
+<p>
+    <span class="abstract">Abstract</span>
+    In computer networks, packets function as structured containers for transmitting information.
+    Packet parsers validate these packets in devices like packet switches and firewalls.
+    P4 is a domain-specific programming language that can specify such parsers in software-defined networks.
+    As with any software system, bugs may be present, or improvements are to be made.
+    These subsequent modifications may introduce discrepancies relative to the intended specification.
+    To address this, we introduced Octopus, a tool for the practical equivalence checking of packet parsers written in
+    P4.
+    Here, practical signifies a runtime suitable for execution on a typical, modern personal computer.
+    The tool additionally produces a certificate that enables manual verification of the result’s correctness.
+</p>
+<p>
+    <a href="https://theses.liacs.nl/3410">
+        An open-access copy of my thesis is available in the LIACS theses repository.
+    </a>
+</p>

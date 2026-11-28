@@ -37,16 +37,23 @@
 }
 
 .pub-link {
+  appearance: none;
   display: inline-flex;
   align-items: center;
   gap: .35rem;
+  margin: 0;
+  padding: .1rem .6rem;
   font-family: 'Fira Code', 'Lucida Console', monospace;
   font-size: .75rem;
+  font-variation-settings: 'wght' 400;
+  line-height: inherit;
   color: var(--primary-color);
+  background: none;
   border: 2px dashed var(--quaternary-color);
   border-radius: 1rem;
-  padding: .1rem .6rem;
   text-decoration: none;
+  cursor: pointer;
+  transition: none;
 
   &:hover {
     filter: none;
